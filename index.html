@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestionale Pro - Dashboard Aziendale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <h2>🏢 GestionalePro</h2>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
+        <button class="nav-btn" data-tab="clients">👥 Clienti</button>
+        <button class="nav-btn" data-tab="invoices">📄 Fatture</button>
+        <button class="nav-btn" data-tab="inventory">📦 Magazzino</button>
+      </nav>
+    </aside>
+
+    <main id="main-content">
+      <header id="topbar">
+        <h1>Dashboard Aziendale</h1>
+        <div class="user-info">Benvenuto, <b>Admin</b></div>
+      </header>
+
+      <div class="content-body">
+        <!-- TAB DASHBOARD -->
+        <section id="tab-dashboard" class="tab-pane active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>Fatturato Totale</h3>
+              <p id="stat-revenue">€ 0.00</p>
+            </div>
+            <div class="stat-card">
+              <h3>Clienti Attivi</h3>
+              <p id="stat-clients">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Fatture Emesse</h3>
+              <p id="stat-invoices">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Articoli in Magazzino</h3>
+              <p id="stat-inventory">0</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB CLIENTI -->
+        <section id="tab-clients" class="tab-pane">
+          <div class="pane-header">
+            <h2>Gestione Clienti</h2>
+            <button id="btn-add-client" class="btn-primary">+ Nuovo Cliente</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nome / Azienda</th>
+                <th>Email</th>
+                <th>Telefono</th>
+                <th>Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="clients-tbody">
+              <!-- Popolato via JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- TAB FATTURE -->
+        <section id="tab-invoices" class="tab-pane">
+          <div class="pane-header">
+            <h2>Gestione Fatture</h2>
+            <button id="btn-add-invoice" class="btn-primary">+ Nuova Fattura</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>N° Fattura</th>
+                <th>Cliente</th>
+                <th>Importo</th>
+                <th>Stato</th>
+                <th>Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="invoices-tbody">
+              <!-- Popolato via JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- TAB MAGAZZINO -->
+        <section id="tab-inventory" class="tab-pane">
+          <div class="pane-header">
+            <h2>Gestione Magazzino</h2>
+            <button id="btn-add-item" class="btn-primary">+ Nuovo Articolo</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Codice / Nome</th>
+                <th>Quantità</th>
+                <th>Prezzo Unitario</th>
+                <th>Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody">
+              <!-- Popolato via JS -->
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALE GENERICO -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3 id="modal-title">Aggiungi Elemento</h3>
+      <form id="modal-form">
+        <div id="modal-fields"></div>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn-secondary">Annulla</button>
+          <button type="submit" class="btn-primary">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
